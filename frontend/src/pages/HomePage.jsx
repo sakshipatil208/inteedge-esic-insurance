@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from '../context/RouterContext';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../services/api';
+import { api, isStandaloneMode } from '../services/api';
 import { formatCurrency } from '../utils/format';
 import PolicyIcon from '../components/PolicyIcon';
 
@@ -127,7 +127,13 @@ export default function HomePage() {
                   color: apiUp === true ? '#86efac' : apiUp === false ? '#fca5a5' : '#e2e8f0'
                 }}
               >
-                {apiUp === true ? '● API Connected' : apiUp === false ? '● API Offline' : '● Checking API'}
+                {apiUp === true
+                  ? isStandaloneMode()
+                    ? '● Live Portal Ready'
+                    : '● API Connected'
+                  : apiUp === false
+                  ? '● API Offline'
+                  : '● Loading'}
               </span>
             </div>
             <div className="hero-panel-grid">

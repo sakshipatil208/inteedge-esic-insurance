@@ -27,7 +27,10 @@ export default function ClaimSubmitPage() {
   const [apiError, setApiError] = useState('');
   const [errors, setErrors] = useState({});
 
-  const params = new URLSearchParams(window.location.search);
+  const queryStr = window.location.hash.includes('?')
+    ? window.location.hash.split('?')[1]
+    : window.location.search;
+  const params = new URLSearchParams(queryStr);
   const initialPolicyId = params.get('policyId') || '';
 
   const [form, setForm] = useState({

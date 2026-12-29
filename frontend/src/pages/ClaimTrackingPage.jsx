@@ -364,7 +364,8 @@ export default function ClaimTrackingPage({ claimId }) {
                             </span>
                             <a
                               href={doc.downloadUrl}
-                              target="_blank"
+                              download={doc.downloadUrl?.startsWith('data:') ? doc.originalFileName : undefined}
+                              target={doc.downloadUrl?.startsWith('data:') ? undefined : '_blank'}
                               rel="noreferrer"
                               className="btn btn-outline btn-sm"
                               title="Download / View document"
