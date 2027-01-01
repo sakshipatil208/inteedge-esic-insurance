@@ -13,9 +13,9 @@ if exist "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\jbr\bin\java.exe" (
 cd /d "%~dp0backend"
 
 if exist "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" (
-    "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" -s "%~dp0settings.xml" spring-boot:run
+    "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" spring-boot:run
 ) else (
-    mvn -s "%~dp0settings.xml" spring-boot:run
+    mvn spring-boot:run
 )
 
 pause

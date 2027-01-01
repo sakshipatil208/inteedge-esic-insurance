@@ -15,6 +15,17 @@ backend/target/
 # Uploaded Documents (keep directory)
 backend/uploads/
 
+# Local Maven settings
+settings.xml
+
+# Local Tool / Workspace Notes
+.agent/
+.gemini/
+*.mmd
+task.md
+implementation_plan.md
+walkthrough.md
+
 # Environment / IDE
 .env
 .env.local
